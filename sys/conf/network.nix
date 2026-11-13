@@ -12,9 +12,9 @@
     };
     nameservers = [ # DNS Servers
       "1.1.1.1"  # IPv4 Primary   | Cloudflare
-      "1.0.0.1"  # IPV4 Secondary | Quad9
+      "9.9.9.9"  # IPv4 Secondary | Quad9
       "2606:4700:4700::1111" # IPv6 Primary   | Cloudflare
-      "2606:4700:4700::1001" # IPV6 Secondary | Quad9
+      "2620:fe::fe"          # IPv6 Secondary | Quad9
     ];
     enableIPv6 = true;
     firewall = {
@@ -33,9 +33,9 @@
       wifi.macAddress     = "random";
       insertNameservers = [
         "1.1.1.1" # IPv4 Primary   | Cloudflare
-        "1.0.0.1" # IPV4 Secondary | Quad9
+        "9.9.9.9" # IPv4 Secondary | Quad9
         "2606:4700:4700::1111" # IPv6 Primary   | Cloudflare
-        "2606:4700:4700::1001" # IPV6 Secondary | Quad9
+        "2620:fe::fe"          # IPv6 Secondary | Quad9
       ];
     };
   };

@@ -105,13 +105,13 @@
           "-cef-disable-breakpad"
           "-cef-disable-logging"
           "-cef-disable-js-logging"
-#         # Workaround
-#           "-cef-disable-safe-shutdown-workaround"
-#           "-cef-disable-xcomposite-workaround"
-#           "-cef-disable-touch-focus-workaround"
-#         # Overlay
-#           "-disable-overlay-gpu-pri"
-#           "-disable-overlay-wait-for-cef-frame"
+        # Workaround
+          "-cef-disable-safe-shutdown-workaround"
+          "-cef-disable-xcomposite-workaround"
+          "-cef-disable-touch-focus-workaround"
+        # Overlay
+          "-disable-overlay-gpu-pri"
+          "-disable-overlay-wait-for-cef-frame"
         ];
 
       # GameScope Arg
