@@ -3,58 +3,47 @@
 {
 
   programs = {
-    xwayland = {
-      enable = lib.mkForce false; # Does NOT affect DEs and WMs with XWayland support.
-    };
+    xwayland.enable = lib.mkForce false;
   };
 
   fonts = {
-    fontconfig = {
-      cache32Bit   = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam.
-    };
+    fontconfig.cache32Bit   = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam Beta client.
   };
 
   hardware = {
-    graphics = {
-      enable32Bit = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam.
-    };
+    graphics.enable32Bit = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam Beta client.
+    sane.enable = false;
   };
 
+### Services
   services = {
-    xserver = {
-      enable = lib.mkForce false; # Force disable X Server support. Does NOT affect Wayland DEs and WMs.
+    xserver.enable =  lib.mkForce false; # Force disable X Server support. Does NOT affect Wayland DEs and WMs.
+    printing.enable = lib.mkForce false; # Force disable Printer support.
+    samba.enable =    lib.mkForce false; # File sharing over network.
+    orca.enable =     lib.mkForce false; # Accessibility.
+    hardware.bolt.enable = lib.mkForce false; # Thunderbolt.
+    pipewire.alsa = {
+      enable        = lib.mkForce false;
+      support32Bit  = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam Beta client.
     };
-    printing = {
-      enable = lib.mkForce false; # Force disable Printer support.
+    pulseaudio = {
+      enable       = lib.mkForce false;
+      support32Bit = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam Beta client.
     };
-    pipewire.alsa.support32Bit  = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam.
-    pulseaudio.support32Bit     = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam.
-    jack.alsa.support32Bit      = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam.
+    jack.alsa = {
+      enable       = lib.mkForce false;
+      support32Bit = lib.mkForce false; # Force disable 32bit support | Does NOT affect Steam Beta client.
+    };
   };
 
+### Documentation
   documentation = {
-    enable = lib.mkForce false; # Force disable documentation.
-
-    dev = {
-      enable = lib.mkForce false;
-    };
-
-    doc = {
-      enable = lib.mkForce false;
-    };
-
-    info = {
-      enable = lib.mkForce false;
-    };
-
-    man = {
-      enable = lib.mkForce false;
-    };
-
-    nixos = {
-      enable = lib.mkForce false;
-    };
-
+    enable = false;
+    dev.enable = false;
+    doc.enable = false;
+    info.enable = false;
+    man.enable = false;
+    nixos.enable = false;
   };
 
 }

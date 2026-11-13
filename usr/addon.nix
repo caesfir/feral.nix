@@ -2,8 +2,8 @@
 
 {
 
-  imports = with inputs; [
-                spicetify.homeManagerModules.spicetify
-                ];
+#   imports = with inputs; [
+#                 spicetify.homeManagerModules.spicetify
+#                 ];
 
 }

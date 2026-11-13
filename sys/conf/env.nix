@@ -34,7 +34,7 @@
     };
     fwupd = {
       enable = true;
-      extraRemotes = [ "lvfs" "lvfs-embargo" "lvfs-testing" "vendor" "vendor-directory" ];
+      extraRemotes = [ "lvfs" "lvfs-testing" "lvfs-embargo" "vendor" "vendor-directory" ];
     };
     displayManager = {
       enable = true; # Display Manager
@@ -67,23 +67,16 @@
       enable = true;
     };
     sessionVariables = {
-      # LuaTools Moon
-      LUATOOLS_MOON_SLS_CHANNEL    = "beta";
-      LUATOOLS_MOON_PLUGIN_CHANNEL = "beta";
-      LUATOOLS_MOON_LUMEN_CHANNEL  = "beta";
       # SDL
       SDL_VIDEODRIVER = "wayland";
       SDL_AUDIODRIVER = "pipewire";
-      # Electron
-      ELECTRON_OZONE_PLATFORM_HINT = "wayland";
+      # Chromium
       NIXOS_OZONE_WL = "1";
       # Container
       DBX_CONTAINER_MANAGER = "podman";
-      LILIPOD_HOME="/ZIN/Linux/db";
       # PATH
       PATH = [ # Custom PATH
         "/ZIN/Linux/PATH"
-        "/ZIN/Linux/AppImage"
       ];
     };
   };

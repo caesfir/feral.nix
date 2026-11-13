@@ -22,6 +22,8 @@
     platformTheme = "kde";
   };
 
+  gtk.iconCache.enable = true;
+
  # Locales
   i18n = {
     defaultCharset = "UTF-8";
@@ -51,7 +53,7 @@
 # Nix
   nix = {
     enable = true;
-#     package = pkgs.lixPackageSets.latest.lix
+    package = pkgs.lixPackageSets.latest.lix;
     channel.enable = true;
     checkConfig = true;
     daemon = {
@@ -73,23 +75,23 @@
     };
     settings = {
       substituters = [
-        "https://cache.nixos.org"                   # NixPKGs
-        "https://nix-community.cachix.org"          # NixCommunity
-        "https://afnix-hydra.s3-bulk-web.afnix.fr"  # LixPM
-        "https://nyx-cache.chaotic.cx"              # ChaoticNyx
-        "https://hyprland.cachix.org"               # Hyprland
-        "https://noctalia.cachix.org"               # Noctalia
+#         "https://cache.nixos.org"                   # NixPKGs
+#         "https://nix-community.cachix.org"          # NixCommunity
+#         "https://afnix-hydra.s3-bulk-web.afnix.fr"  # LixPM
+#         "https://nyx-cache.chaotic.cx"              # ChaoticNyx
+#         "https://hyprland.cachix.org"               # Hyprland
+#         "https://noctalia.cachix.org"               # Noctalia
       ];
       trusted-public-keys = [
-        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="           # NixPKGs
-        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="  # NixCommunity
-        "afnix:oqt801y+IwJ09XRtNDQYCKb7zuCw9DQXQk8fDWPkwxM="                       # LixPM
-        "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="        # ChaoticNyx
-        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="       # Hyprland
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="       # Noctalia
+#         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="           # NixPKGs
+#         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="  # NixCommunity
+#         "afnix:oqt801y+IwJ09XRtNDQYCKb7zuCw9DQXQk8fDWPkwxM="                       # LixPM
+#         "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="        # ChaoticNyx
+#         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="       # Hyprland
+#         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="       # Noctalia
       ];
-      cores = 4;
-      max-jobs = 4;
+      cores = 3;
+      max-jobs = 3;
       sandbox = true;
       require-sigs = true;
       allowed-users = [ "root" "@wheel" ];
@@ -113,7 +115,7 @@
     isNormalUser = true;
     uid = 1000;
     group = username;
-    extraGroups = [ username "wheel" "gamemode" ];
+    extraGroups = [ username "wheel" "gamemode" "pipewire" ];
     packages = with pkgs; [
     ];
     subGidRanges = [{

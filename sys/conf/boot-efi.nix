@@ -5,7 +5,6 @@
 ### Grub
   boot = {
     consoleLogLevel = 0;
-    initrd.verbose = false;
   # Playmouth
     plymouth = {
       enable = true;
@@ -36,13 +35,13 @@
           });
         extraEntries = ''
 
-          menuentry "Guix" --class guix {
+          menuentry "Arch" --class arch {
           insmod part_gpt
           insmod fat
           insmod search_fs_uuid
           insmod chain
           search --fs-uuid --set=root 6666-7469
-          chainloader /EFI/Guix/grubx64.efi
+          chainloader /EFI/Arch/grubx64.efi
           }
 
           menuentry "Windows" --class windows {

@@ -4,13 +4,13 @@
 
   hardware = {
     steam-hardware = {
-      enable = lib.mkForce false;
+      enable = true;
     };
   };
 
   programs = {
 
-  # Gamemode
+  # GameMode
     gamemode = {
       enable = true;
       enableRenice = true;
@@ -31,114 +31,120 @@
       };
     };
 
-  # Gamescope
+  # GameScope
     gamescope = {
       enable = true;
       enableWsi = true;
       capSysNice = true;
-#       args = [
-#         ];
-#       env = {
-#       };
-    };
+
+    # GameScope Arg
+      args = [
+        "--expose-wayland" # Wayland
+        "--backend drm" # Session
+        "--rt" # Realtime Scheduling
+        "-e" # Steam integration
+        "-C 3000" # Cursor Auto-Hide in ms
+        "--prefer-vk-device 10de:21c4" # NVIDIA 1660 Super
+        "--keep-alive"
+      # Display
+        "-O DP-3"
+        "--generate-drm-mode fixed" # DRM
+        "--immediate-flips" # Tearing
+        "--adaptive-sync" # VRR
+      # HDR
+        "--hdr-enabled"
+        "--sdr-gamut-wideness 1"
+        "--hdr-sdr-content-nits 400"
+        "--hdr-itm-enabled"
+        "--hdr-itm-sdr-nits 100"
+        "--hdr-itm-target-nits 1000"
+      ];
+
+    # GameScope Env
+      env = {
+        __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+      };
+
+    }; # GameScope
 
   # Steam App
       steam = {
       enable = true;
 #       package = pkgs.millennium-steam;
-      extest.enable = lib.mkForce false;
-      protontricks.enable = false;
+      extest.enable = false;
+
       extraPackages = with pkgs; [
+
         ];
+
       gamescopeSession = {
         enable = true;
+
+      # Steam Session
         steamArgs = [
-#         # VR
-#           "-vrskip"
-#           "-vrdisable"
-#         # Controller
-#           "-nojoy"
-#           "-disable-libusb"
-#         # Steam Feat
-#           "-console"
+        # Core
+          "-console"
+          "-showallbetas"
           "-bigpicture"
-#           "-showallbetas"
-#           "-pipewire"
+          "-pipewire"
           "-pipewire-dmabuf"
-#           "-usepipewireaudio"
-#           "-compat-force-slr"
-#           "-compat-disable-filtering"
-#         # CEF Feat
-#           "-cef-force-gpu"
-#           "-cef-use-vulkan"
-#           "-no-cef-sandbox"
-#           "-cef-enable-vaapi"
-#           "-cef-force-hw-video-decode"
-#           "-cef-enable-low-delay-live-stream"
-#         # Steam Perf
-#           "-nocrashmonitor"
-#           "-disablevulkanlayer"
-#           "-no-hardware-updater"
-#           "-disable-overlay-gpu-pri"
-#           "-disable-overlay-wait-for-cef-frame"
-#         # CEF Perf
-#           "-cef-disable-breakpad"
-#           "-cef-disable-logging"
-#           "-cef-disable-js-logging"
+          "-usepipewireaudio"
+        # Features
+          "-hardware-updater"
+          "-compat-force-slr"
+          "-compat-disable-filtering"
+        # Performance
+          "-no-cef-sandbox"
+          "-cef-force-gpu"
+          "-cef-use-vulkan"
+          "-cef-enable-vaapi"
+          "-cef-force-hw-video-decode"
+          "-cef-enable-low-delay-live-stream"
+        # Logging
+          "-nocrashmonitor"
+          "-cef-disable-breakpad"
+          "-cef-disable-logging"
+          "-cef-disable-js-logging"
+#         # Workaround
+#           "-cef-disable-safe-shutdown-workaround"
 #           "-cef-disable-xcomposite-workaround"
 #           "-cef-disable-touch-focus-workaround"
-#           "-cef-disable-safe-shutdown-workaround"
+#         # Overlay
+#           "-disable-overlay-gpu-pri"
+#           "-disable-overlay-wait-for-cef-frame"
         ];
-        args = [
-#           "-W 2560" # Upscaler Width
-#           "-H 1440" # Upscaler Height
-#           "-w 1920" # Native Width
-#           "-h 1080" # Native Height
-#           "-r 210" # Refresh Rate
-#           "-m 2" # Max Scale Multiplier
-#           "-S fit" # Scaling Method
-#           "-F fsr" # Scaler Method
-#           "--sharpness=10" # Scaler Sharpness
-#           "-s 1" # Mouse Sensitivity
 
-          "--expose-wayland"
-          "--backend=drm"
+      # GameScope Arg
+        args = [
+          "--expose-wayland" # Wayland
+          "--backend drm" # Session
           "--rt" # Realtime Scheduling
           "-e" # Steam integration
-          "--prefer-vk-device=10de:21c4" # NVIDIA 1660 Super
-          "--adaptive-sync" # VRR
+          "-C 3000" # Cursor Auto-Hide in ms
+          "--prefer-vk-device 10de:21c4" # NVIDIA 1660 Super
+          "--keep-alive"
+        # Display
+          "-O DP-3"
+          "--generate-drm-mode fixed" # DRM
           "--immediate-flips" # Tearing
-          "--generate-drm-mode=fixed" # cvt / fixed
-          "-O DP-3" # Output to use
-
-#           "-C 3000" # Hide cursor image after delay.
-#           "--force-orientation=normal"
-#           "--force-windows-fullscreen"
-#             # HDR
-#           "--hdr-enabled"
-#           "--sdr-gamut-wideness=1"
-#           "--hdr-sdr-content-nits=400"
-#           "--hdr-itm-enabled"
-#           "--hdr-itm-sdr-nits=100"
-#           "--hdr-itm-target-nits=1000"
-#
-#           "--framerate-limit 60" # Max FPS
-#           "--default-touch-mode=passthrough"
-#           "--keep-alive"
+          "--adaptive-sync" # VRR
+        # HDR
+          "--hdr-enabled"
+          "--sdr-gamut-wideness 1"
+          "--hdr-sdr-content-nits 200"
+          "--hdr-itm-enabled"
+          "--hdr-itm-sdr-nits 100"
+          "--hdr-itm-target-nits 400"
         ];
+
+      # GameScope Env
         env = {
-          LIBVA_DRIVER_NAME = "nvidia";
           __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-          GBM_BACKEND = "nvidia-drm";
-          NVD_BACKEND = "direct";
-          WLR_BACKENDS = "drm";
-          WLR_RENDERER = "vulkan";
-          WLR_NO_HARDWARE_CURSORS = "1";
-
         };
-      };
 
-      # Steam Firewall
+      }; # GameScope Session
+
+    # Steam Firewall
       remotePlay = {
         openFirewall = true;
       };
@@ -148,7 +154,9 @@
       localNetworkGameTransfers = {
         openFirewall = true;
       };
-    };
-  };
+
+    }; # Steam
+
+  }; # Programs
 
 }

@@ -25,6 +25,7 @@
     ../sys/conf/network.nix
     ../sys/conf/nvidia.nix
     ../sys/conf/opti-perf.nix
+    ../sys/conf/specialisation.nix
 
     # desktop
     ../sys/desktop/cosmic.nix

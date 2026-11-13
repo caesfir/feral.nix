@@ -10,25 +10,25 @@
     localBinInPath = true;
     terminal-exec = {
       enable = true;
-      };
+    };
     autostart = {
       enable = true;
-      };
+    };
 #     portal = {
 #       enable = true;
 #       xdgOpenUsePortal = true;
-#       };
-    mime = {
-      enable = true;
-      };
-    mimeApps = {
-      enable = true;
-      };
-    binHome    = "/ZIN/Linux/Home/Nix/Feral/.local/bin";
-    cacheHome  = "/ZIN/Linux/Home/Nix/Feral/.cache";
-    configHome = "/ZIN/Linux/Home/Nix/Feral/.config";
-    dataHome   = "/ZIN/Linux/Home/Nix/Feral/.local/share";
-    stateHome  = "/ZIN/Linux/Home/Nix/Feral/.local/state";
+#     };
+#     mime = {
+#       enable = true;
+#     };
+#     mimeApps = {
+#       enable = true;
+#     };
+#     cacheHome  = "/.cache";
+#     configHome = "/.config";
+#     binHome    = "/.local/bin";
+#     dataHome   = "/.local/share";
+#     stateHome  = "/.local/state";
     userDirs = {
       enable = true;
       setSessionVariables = false;
@@ -42,6 +42,6 @@
       publicShare =     "/ZIN/Linux/XDG/Public";
       templates =       "/ZIN/Linux/XDG/Templates";
       videos =          "/ZIN/Linux/XDG/Videos";
-      };
     };
+  };
 }

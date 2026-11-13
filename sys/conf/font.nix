@@ -13,8 +13,8 @@
       defaultFonts = {
         emoji = [ "Noto Color Emoji" ];
         monospace = [ "Noto Sans Mono" ];
-        serif = [ " Noto Serif" ];
         sansSerif = [ "Noto Sans" ];
+        serif = [ " Noto Serif" ];
       };
     # Subpixel
       subpixel = {
@@ -23,10 +23,13 @@
       };
     # Hinting
       hinting = {
+        autohint = true;
         enable = true;
         style = "slight";
       };
     };
+    enableDefaultPackages = false;
+    packages = [ pkgs.noto-fonts ];
   };
 
 }

@@ -4,8 +4,16 @@
 
 ### Boot
   boot = {
+    kernelPackages = pkgs.linuxPackages_latest; # Kernel
     kernelModules = [ "ntsync" "kvm-intel" "kvm-amd" ];
-    kernelParams = [ "quiet" "splash" "nosgx" "clocksource=tsc" "tsc=reliable" "random.trust_cpu=on" "split_lock_detect=off" "nowatchdog" "apparmor=0" "selinux=0" "audit=0" "intel_iommu=off" "amd_iommu=off" "iommu=off" "tsx=on" "mitigations=off" "drm.edid_firmware=DP-3:edid/DP-3.bin,HDMI-A-1:edid/HDMI-A-1.bin" ];
+    kernelParams = [
+    "quiet" "splash"
+    "clocksource=tsc" "tsc=reliable" "random.trust_cpu=on"
+    "nosgx" "tsx=on" "nowatchdog" "split_lock_detect=off"
+    "apparmor=0" "selinux=0" "audit=0"
+    "iommu=off" "amd_iommu=off" "intel_iommu=off"
+    "mitigations=off"
+    ];
     initrd = {
       enable = true;
       kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
@@ -18,10 +26,8 @@
       enable = true;
       sysctl = {
         "vm.max_map_count" = 2147483642; # MAX
-        "kernel.yama.ptrace_scope" = 0;
       };
     };
-    kernelPackages = pkgs.linuxPackages_zen; # Linux Zen Kernel
   };
 
 ### Hardware
@@ -56,9 +62,11 @@
     };
 
     # Scheduler
-    scx = {
+    scx-loader = {
       enable = true;
-      scheduler = "scx_lavd";
+      config = {
+        default_sched = "scx_lavd";
+      };
     };
 
     # Power Profile

@@ -6,9 +6,9 @@
 
   programs = {
     nix-ld = {
-      enable = false; # Keep it disabled to use flake build.
-      dev = {
-        enable = true;
+      enable = true; # Keep it disabled to use flake build.
+#       dev = {
+#         enable = true;
         libraries = with pkgs; [
     # Default
           zlib
@@ -74,7 +74,7 @@
           libxcb
           libxmu
         ];
-      };
+#       };
     };
   };
 

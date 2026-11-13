@@ -5,7 +5,7 @@
   programs = {
     fastfetch = {
       enable = true;
-      };
+    };
 #     mangohud = {
 #       enable = true;
 #       };
@@ -44,6 +44,6 @@
 #         };
 #
 #       };
-    };
+  };
 
 }

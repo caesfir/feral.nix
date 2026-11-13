@@ -8,6 +8,7 @@
     desktopManager = {
       plasma6 = {
         enable = true; # Core Plasma Desktop Environment.
+        enableQt5Integration = false;
       };
     };
   };
@@ -20,20 +21,41 @@
 
   environment = {
     plasma6 = {
-      excludePackages = with pkgs.kdePackages; [ # Removes bloat KDE packages bundled with Plasma.
+      excludePackages = with pkgs; [ # Removes bloat KDE packages bundled with Plasma.
+        orca
+        ] ++ (with kdePackages; [
+      # Oxygen Theme
+        oxygen
+        oxygen-icons
+        oxygen-sounds
+      # Wallet
+        kwallet
+        kwallet-pam
+        kwalletmanager
+      # Core
+        kio-extras
+        knighttime
         drkonqi
-        ocean-sound-theme
         kdeplasma-addons
         kinfocenter
-        plasma-workspace-wallpapers
+        plasma-workspace-wallpapers # Wallpaper
         elisa
         okular
         khelpcenter
-        baloo-widgets
         krdp
+        qtsensors
+        baloo
+        milou
+        baloo-widgets
+        plasma5support # Plasma 5
+      # On-Screen Keyboard
         plasma-keyboard
         qtvirtualkeyboard
-      ];
+        print-manager
+        skanpage
+        plasma-thunderbolt
+        kdenetwork-filesharing
+      ]);
     };
   };
 

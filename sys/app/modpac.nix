@@ -26,7 +26,7 @@
     };
   # Comma
     comma = {
-      enable = true;
+      enable = false;
       enableZshIntegration = true;
       enableBashIntegration = true;
     };
@@ -38,8 +38,8 @@
     };
   # Plasma Browser Integration
     chromium = {
-      enable = true;
-      enablePlasmaBrowserIntegration = true;
+      enable = false;
+      enablePlasmaBrowserIntegration = false;
     };
   # ZSH
     zsh = {
@@ -50,7 +50,7 @@
   # KDEConnect
     kdeconnect.enable = true;
   # CoolerControl
-    coolercontrol.enable = true;
+    coolercontrol.enable = false;
 
   };
 
