@@ -75,27 +75,27 @@
     };
     settings = {
       substituters = [
-#         "https://cache.nixos.org"                   # NixPKGs
-#         "https://nix-community.cachix.org"          # NixCommunity
+        "https://cache.nixos.org"                   # NixPKGs
+        "https://nix-community.cachix.org"          # NixCommunity
 #         "https://afnix-hydra.s3-bulk-web.afnix.fr"  # LixPM
-#         "https://nyx-cache.chaotic.cx"              # ChaoticNyx
-#         "https://hyprland.cachix.org"               # Hyprland
-#         "https://noctalia.cachix.org"               # Noctalia
+        "https://nyx-cache.chaotic.cx"              # ChaoticNyx
+        "https://hyprland.cachix.org"               # Hyprland
+        "https://noctalia.cachix.org"               # Noctalia
       ];
       trusted-public-keys = [
-#         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="           # NixPKGs
-#         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="  # NixCommunity
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="           # NixPKGs
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="  # NixCommunity
 #         "afnix:oqt801y+IwJ09XRtNDQYCKb7zuCw9DQXQk8fDWPkwxM="                       # LixPM
-#         "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="        # ChaoticNyx
-#         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="       # Hyprland
-#         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="       # Noctalia
+        "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="        # ChaoticNyx
+        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="       # Hyprland
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="       # Noctalia
       ];
       cores = 3;
       max-jobs = 3;
       sandbox = true;
       require-sigs = true;
-      allowed-users = [ "root" "@wheel" ];
-      trusted-users = [ "root" "@wheel" ];
+      allowed-users = [ "root" "@wheel" "Feral" ];
+      trusted-users = [ "root" "@wheel" "Feral" ];
       auto-optimise-store = true;
       experimental-features = [ "nix-command" "flakes" ];
 #       download-buffer-size = 10000000000;
@@ -106,6 +106,7 @@
     hostPlatform = system; # Arch
     config = {
       allowUnfree = true; # UnFree
+      allowBroken = false; # Broken
     };
   };
 

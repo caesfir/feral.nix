@@ -33,6 +33,10 @@
         theme = (pkgs.catppuccin-grub.override {
           flavor = "mocha";
           });
+#         extraInstallCommands = ''
+#           ${pkgs.coreutils}/bin/mkdir -p /boot/EFI/BOOT
+#           ${pkgs.coreutils}/bin/cp -f /boot/EFI/Nix/grubx64.efi /boot/EFI/BOOT/BOOTX64.EFI
+#         '';
         extraEntries = ''
 
           menuentry "Arch" --class arch {
@@ -40,7 +44,7 @@
           insmod fat
           insmod search_fs_uuid
           insmod chain
-          search --fs-uuid --set=root 6666-7469
+          search --no-floppy --fs-uuid --set=root 6666-7469
           chainloader /EFI/Arch/grubx64.efi
           }
 
@@ -49,7 +53,7 @@
           insmod fat
           insmod search_fs_uuid
           insmod chain
-          search --fs-uuid --set=root 6666-6666
+          search --no-floppy --fs-uuid --set=root 6666-6666
           chainloader /EFI/Boot/bootx64.efi
           }
 

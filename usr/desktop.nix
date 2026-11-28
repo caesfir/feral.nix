@@ -2,18 +2,18 @@
 
 {
 
-  xdg = {
-    desktopEntries = {
-
-      firefox-nightly = {
-        exec = "/ZIN/Linux/Package/App/FireFoxNightly/firefox-bin";
-        icon = "firefox-nightly";
-        name = "FireFox Nightly";
-        type = "Application";
-
-      };
-
-    };
-  };
+#   xdg = {
+#     desktopEntries = {
+#
+#       firefox-nightly = {
+#         exec = "/ZIN/Linux/Package/App/FireFoxNightly/firefox-bin";
+#         icon = "firefox-nightly";
+#         name = "FireFox Nightly";
+#         type = "Application";
+#
+#       };
+#
+#     };
+#   };
 
 }

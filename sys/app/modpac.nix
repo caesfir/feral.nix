@@ -19,7 +19,7 @@
     };
   # Nix Index
     nix-index = {
-      enable = true;
+      enable = false;
       enableZshIntegration = true;
       enableBashIntegration = true;
       package = inputs.nix-index-database.packages.${pkgs.stdenv.hostPlatform.system}."nix-index-with-db";

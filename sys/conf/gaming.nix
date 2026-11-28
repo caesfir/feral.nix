@@ -70,7 +70,7 @@
   # Steam App
       steam = {
       enable = true;
-#       package = pkgs.millennium-steam;
+#       package = pkgs.steamWithMillennium;
       extest.enable = false;
 
       extraPackages = with pkgs; [

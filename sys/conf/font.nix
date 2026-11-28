@@ -14,7 +14,7 @@
         emoji = [ "Noto Color Emoji" ];
         monospace = [ "Noto Sans Mono" ];
         sansSerif = [ "Noto Sans" ];
-        serif = [ " Noto Serif" ];
+        serif = [ "Noto Serif" ];
       };
     # Subpixel
       subpixel = {
@@ -29,7 +29,13 @@
       };
     };
     enableDefaultPackages = false;
-    packages = [ pkgs.noto-fonts ];
+    packages = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+    liberation_ttf
+    dejavu_fonts
+    ];
   };
 
 }

@@ -1,9 +1,15 @@
 { config, lib, pkgs, options, modulesPath, inputs, self, username, hostname, system, timezone, storage, ... }:
 
-{
 # let
 #   spicePkgs = inputs.spicetify.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-# in {
+# in
+
+{
+
+#   imports = with inputs; [
+#     spicetify.homeManagerModules.spicetify
+#   ];
+#
 #   programs.spicetify = {
 #     enable = false;
 #     wayland = true;
@@ -16,6 +22,7 @@
 # #       injectThemeJs = true;
 # #       overwriteAssets = true;
 # #       replaceColors = true;
-# #       };
-#     };
+# #     };
+#   };
+
 }

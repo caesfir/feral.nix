@@ -4,8 +4,8 @@
 
 ### Boot
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest; # Kernel
-    kernelModules = [ "ntsync" "kvm-intel" "kvm-amd" ];
+    kernelPackages = pkgs.linuxPackages_zen; # Kernel
+    kernelModules = [ "ntsync" ];
     kernelParams = [
     "quiet" "splash"
     "clocksource=tsc" "tsc=reliable" "random.trust_cpu=on"
@@ -19,6 +19,7 @@
       kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
       availableKernelModules = [ "xhci_pci" "nvme" "ahci" "usbhid" "uas" "usb_storage" "sd_mod" ];
     };
+    blacklistedKernelModules = [ "nouveau" ];
     tmp = {
       useTmpfs = true; # Mount /tmp on RAM
     };

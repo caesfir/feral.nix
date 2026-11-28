@@ -2,8 +2,10 @@
 
 {
 
-#   imports = with inputs; [
-#                 spicetify.homeManagerModules.spicetify
-#                 ];
+  imports = with inputs; [
+    nur.modules.nixos.default  # Nix User Repository
+  ];
+
+
 
 }

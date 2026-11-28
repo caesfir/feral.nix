@@ -15,6 +15,8 @@
     ## Core
         curl
         wget
+        pciutils
+        ddcutil
     ## Container
         distrobox
     ## Extras
@@ -29,12 +31,6 @@
     ## MSR
         playwright
         typescript
-    ## Important
-        kitty
-    ## KDE
-        (with kdePackages; [
-          plasma-browser-integration
-        ])
     ## inputs
         (with inputs; [
 #           nix-alien.packages.${stdenv.hostPlatform.system}.nix-alien                     # Nix Alien

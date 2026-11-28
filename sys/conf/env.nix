@@ -36,6 +36,9 @@
       enable = true;
       extraRemotes = [ "lvfs" "lvfs-testing" "lvfs-embargo" "vendor" "vendor-directory" ];
     };
+    gvfs = {
+      enable = true;
+    };
     displayManager = {
       enable = true; # Display Manager
       plasma-login-manager.enable = true; # Plasma Login Manager
@@ -70,16 +73,24 @@
       # SDL
       SDL_VIDEODRIVER = "wayland";
       SDL_AUDIODRIVER = "pipewire";
+      # Shader
+      MESA_SHADER_CACHE_MAX_SIZE  = "12G";  # AMD | INTEL
+      __GL_SHADER_DISK_CACHE_SIZE = "12000000000"; # NVIDIA
+      # Steam
+      STEAM_COMPAT_MOUNTS = "/ZIN:/ASH:/I:/II:/III";
+      PRESSURE_VESSEL_FILESYSTEMS_RW = "/ZIN:/ASH:/I:/II:/III";
+      # Proton
+      DXVK_HDR = "1"; # HDR
+      PROTON_ADD_CONFIG = "wayland,pipewire,forcenvapi,noxim";
       # Chromium
       NIXOS_OZONE_WL = "1";
-      # Container
+      # Distrobox
       DBX_CONTAINER_MANAGER = "podman";
       # PATH
-      PATH = [ # Custom PATH
+      PATH = [
         "/ZIN/Linux/PATH"
       ];
     };
   };
 
 }
-

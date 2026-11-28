@@ -6,9 +6,8 @@
 
   programs = {
     nix-ld = {
-      enable = true; # Keep it disabled to use flake build.
 #       dev = {
-#         enable = true;
+        enable = true;
         libraries = with pkgs; [
     # Default
           zlib

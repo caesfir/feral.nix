@@ -2,21 +2,25 @@
 
 {
 
-#   chaotic = {
-#     nyx = {
-#       cache = {
-#         enable = true;
-#       };
-#       nixPath = {
-#         enable = true;
-#       };
-#       overlay = {
-#         enable = true;
-#       };
-#       registry = {
-#         enable = true;
-#       };
-#     };
-#   };
+  imports = with inputs; [
+    chaotic.nixosModules.default  # Chaotic Nyx
+  ];
+
+  chaotic = {
+    nyx = {
+      cache = {
+        enable = true;
+      };
+      nixPath = {
+        enable = true;
+      };
+      overlay = {
+        enable = true;
+      };
+      registry = {
+        enable = true;
+      };
+    };
+  };
 
 }

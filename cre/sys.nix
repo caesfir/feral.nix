@@ -31,17 +31,19 @@
     ../sys/desktop/cosmic.nix
     ../sys/desktop/gnome.nix
     ../sys/desktop/hyprland.nix
+    ../sys/desktop/noctalia.nix
     ../sys/desktop/plasma.nix
 
     # misc
     ../sys/misc/bloat.nix
     ../sys/misc/chaotic.nix
     ../sys/misc/fhs.nix
+    ../sys/misc/nur.nix
 
     ];
 
     nix.extraOptions = ''
-      !include /etc/nix/git.conf
+      !include /ZIN/Linux/Git/git.conf
     '';
 
 }

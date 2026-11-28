@@ -23,13 +23,13 @@
   # Driver
     nvidia = {
       open = true;
-      nvidiaPersistenced = true;
-      nvidiaSettings = true;
-      videoAcceleration = true;
-      branch = "bleeding_edge";
       gsp.enable = true;
       modesetting.enable = true;
+      videoAcceleration = true;
+      nvidiaPersistenced = true;
       dynamicBoost.enable = true;
+      nvidiaSettings = true;
+      branch = "bleeding_edge";
       powerManagement = {
         enable = true;
         finegrained = false;
